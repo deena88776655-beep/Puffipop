@@ -1,6 +1,6 @@
 "use strict";
-const CACHE="puffipop-v1.5.0";
-const SHELL=["./","index.html","style.css","app.js","update.js","manifest.webmanifest","puffies.png","character-board.png","arcade-board.png","icon-192.png","icon-512.png","illustrated-icons.png","thumb-sudoku.jpg","thumb-merge.jpg","thumb-art.jpg","thumb-picnic.jpg"];
+const CACHE="puffipop-v1.7.0";
+const SHELL=["./","index.html","style.css","app.js","update.js","manifest.webmanifest","icon-192.png","icon-512.png","illustrated-icons.webp","glitter-icons.webp","art-patterns.js","thumb-sudoku.jpg","thumb-merge.jpg","thumb-art.jpg","thumb-picnic.jpg","pet-boba.webp","pet-cosmo.webp","pet-dazzle.webp","pet-fae.webp","pet-glimmer.webp","pet-kiwi.webp","pet-luna.webp","pet-mimi.webp","pet-moochi.webp","pet-nori.webp","pet-nova.webp","pet-petal.webp","pet-pip.webp","pet-pom.webp","pet-poyo.webp","pet-wisp.webp","thumb-berry.jpg","thumb-bubble.jpg","thumb-cake.jpg","thumb-cloud.jpg","thumb-dash.jpg","thumb-lily.jpg"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(path=>new Request(path,{cache:"reload"})))));
 });

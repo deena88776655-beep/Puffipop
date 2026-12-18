@@ -1,9 +1,9 @@
 "use strict";
 (() => {
- const RELEASE = {"version": "1.5.0", "title": "The Pastel Picnic Update", "notes": ["New hand-painted Puffies, eggs, accessories and arcade covers.", "Bounce and steer in Cloud Jump, hop between lily pads and pop animated bubbles.", "Puffie Merge uses illustrated plushies. Meet Puffie Picnic, a memory matching game.", "Buy Garden Eggs with earned coins or earn Dream, Picnic and Pond Eggs through gameplay. Glitter friends have longer milestones.", "Rename your Puffies, choose a player nickname, and switch between English and Arabic or light and dark appearance."]};
+ const RELEASE = {"version": "1.7.0", "title": "The Puffie Care Update", "notes": ["Your v1.6 progress is preserved.", "Puffie images and arcade covers are restored.", "Win four mini-games to earn a Dream Egg. Rare friends are much harder to find.", "Care for individual Puffies, age them up, and optionally make Glow or Mega Glow friends.", "New inventory, random coloring pages and downloadable save backups.", "More furniture and accessories.", "Original music, sound effects and a guide to each egg’s possible Puffies and rarity chances."]};
  const KEY="puffipop-seen-release";
  const web=location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1";
- let registration=null, pending=null, dismissedVersion=null, deferredRelease=null, checking=false, applying=false;
+ let registration=null, pending=null, dismissedVersion=null, deferredRelease=null, autoPrompted=null, checking=false, applying=false;
  const root=document.createElement("div");root.id="update-ui";root.innerHTML='<aside id="update-banner" hidden role="status" class="update-banner"><div class="update-icon" aria-hidden="true">✿</div><div class="update-copy"><strong id="update-heading">New update available!</strong><p id="update-detail"></p></div><button class="btn primary small" id="update-open">View</button><button class="update-close" id="update-dismiss" aria-label="Dismiss update notice">×</button></aside><div id="release-overlay" hidden class="release-overlay"><section class="release-dialog" role="dialog" aria-modal="true" aria-labelledby="release-title"><div class="release-star" aria-hidden="true">☆</div><button type="button" class="update-close release-close" id="release-close" aria-label="Close update details">×</button><span class="release-version" id="release-version"></span><h2 id="release-title"></h2><ul id="release-notes"></ul><button class="btn primary wide" id="release-action"></button><button class="btn ghost wide" id="release-later">Later</button><p class="release-local">Your Puffies, outfits and coins stay on this device.</p></section></div>';
  document.body.append(root);
  const $=id=>document.getElementById(id);
@@ -41,6 +41,7 @@
     pending=data;
     if(registration)try{await registration.update()}catch{}
     banner();
+    if(autoPrompted!==data.version&&!activeGame()&&!document.querySelector(".name-overlay")&&$("release-overlay").hidden){autoPrompted=data.version;show(data,"available")}
    }
   }catch{}finally{checking=false}
  }
@@ -73,6 +74,6 @@
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{registration=reg;check()}).catch(()=>check());
  }else if(web)check();
  const previous=current();if(!previous||newer(RELEASE.version,previous)){deferredRelease=RELEASE;setTimeout(()=>{if(deferredRelease&&!activeGame()&&$("release-overlay").hidden){show(deferredRelease,"new");deferredRelease=null}},250)}else setTimeout(()=>window.puffipopOnboarding?.(),300);
- setInterval(()=>{if(deferredRelease&&!activeGame()&&$("release-overlay").hidden){show(deferredRelease,"new");deferredRelease=null}banner()},1500);
+ setInterval(()=>{if(deferredRelease&&!activeGame()&&$("release-overlay").hidden){show(deferredRelease,"new");deferredRelease=null}banner();if(pending&&autoPrompted!==pending.version&&!activeGame()&&!document.querySelector(".name-overlay")&&$("release-overlay").hidden){autoPrompted=pending.version;show(pending,"available")}},1500);
  if(web)setInterval(check,90000);
 })();
