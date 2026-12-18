@@ -1,0 +1,1 @@
+Puffipop v1.3.0 public beta. Deploy all files from this folder together to a stable HTTPS URL. Keep the same URL and manifest ID for future releases. Update the version and notes in release.json and update.js and the CACHE in sw.js for each release. Progress is stored locally on the device. No accounts or real-money purchases.

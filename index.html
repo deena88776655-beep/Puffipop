@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff0f8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="A pastel arcade full of tiny plush friends. Play, collect, dress up and decorate.">
+<title>Puffipop</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="pageback" aria-hidden="true"><span>♡</span><span>☆</span><span>♡</span><span>☆</span></div>
+<div id="app" class="app">
+<header class="topbar"><button class="brand" data-page="home" aria-label="Puffipop home">puffipop<span>✿</span></button><div class="topright"><div class="balance"><span class="coin-icon">★</span><strong id="coins">250</strong></div><button class="icon-btn settings" data-page="settings" aria-label="Settings">⚙</button></div></header>
+<main id="main" aria-live="polite"></main>
+<nav class="nav" aria-label="Main navigation">
+<button data-page="home"><span>⌂</span>Home</button>
+<button data-page="arcade"><span>🎮</span>Arcade</button>
+<button data-page="collection"><span>🧸</span>Puffies</button>
+<button data-page="room"><span>🛋</span>Room</button>
+<button data-page="shop"><span>🛍</span>Shop</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="app.js"></script>
+<script src="update.js"></script>
+</body></html>
