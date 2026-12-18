@@ -1,11 +1,6 @@
 "use strict";
 (() => {
- const RELEASE = {version:"1.3.0",title:"Puffipop Public Beta",notes:[
-  "Play six pastel mini-games and earn coins.",
-  "Hatch a new Puffie after three scored mini-games.",
-  "Drag, resize and rotate accessories independently for each Puffie.",
-  "Install Puffipop on your iPhone and get in-app notices when a new version is ready."
- ]};
+ const RELEASE = {"version": "1.5.0", "title": "The Pastel Picnic Update", "notes": ["New hand-painted Puffies, eggs, accessories and arcade covers.", "Bounce and steer in Cloud Jump, hop between lily pads and pop animated bubbles.", "Puffie Merge uses illustrated plushies. Meet Puffie Picnic, a memory matching game.", "Buy Garden Eggs with earned coins or earn Dream, Picnic and Pond Eggs through gameplay. Glitter friends have longer milestones.", "Rename your Puffies, choose a player nickname, and switch between English and Arabic or light and dark appearance."]};
  const KEY="puffipop-seen-release";
  const web=location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1";
  let registration=null, pending=null, dismissedVersion=null, deferredRelease=null, checking=false, applying=false;
@@ -13,6 +8,7 @@
  document.body.append(root);
  const $=id=>document.getElementById(id);
  const activeGame=()=>window.puffipopGameActive?.()===true;
+ const tr=s=>window.puffipopTranslate?.(s)||s;
  const current = () => {try{return localStorage.getItem(KEY)}catch{return null}};
  const markSeen=()=>{try{localStorage.setItem(KEY,RELEASE.version)}catch{}};
  const valid=r=>r&&typeof r.version==="string"&&/^\d+\.\d+\.\d+$/.test(r.version)&&typeof r.title==="string"&&Array.isArray(r.notes);
@@ -22,19 +18,19 @@
   if(!pending||dismissedVersion===pending.version||activeGame()){$("update-banner").hidden=true;return}
   $("update-heading").textContent="New update available!";
   $("update-detail").textContent="Puffipop v"+pending.version+" is ready to explore.";
-  $("update-banner").hidden=false;
+  $("update-banner").hidden=false;window.puffipopLocalize?.(root);
  }
  function show(r,mode){
-  if(activeGame()){if(mode==="new")banner();else window.puffipopToast?.("Finish your mini-game first!");return}
+  if(activeGame()||document.querySelector(".name-overlay")){if(mode==="new")banner();else window.puffipopToast?.("Finish your mini-game first!");return}
   modalMode=mode;priorFocus=document.activeElement;
   $("release-version").textContent="VERSION "+r.version;
   $("release-title").textContent=mode==="available"?"A new update!":mode==="new"?"What's new!":r.title;
   $("release-notes").replaceChildren(...r.notes.slice(0,12).map(n=>{let li=document.createElement("li");li.textContent=String(n).slice(0,250);return li}));
   $("release-action").textContent=mode==="available"?"Update now":"Let's play!";
   $("release-action").disabled=false;$("release-later").hidden=mode!=="available";
-  $("release-overlay").hidden=false;$("release-close").focus();
+  $("release-overlay").hidden=false;window.puffipopLocalize?.(root);$("release-close").focus();
  }
- function close(){let mode=modalMode;$("release-overlay").hidden=true;priorFocus?.focus?.();if(mode==="new"){markSeen();deferredRelease=null}if(mode==="available"){dismissedVersion=pending?.version;banner()}}
+ function close(){let mode=modalMode;$("release-overlay").hidden=true;priorFocus?.focus?.();if(mode==="new"){markSeen();deferredRelease=null;setTimeout(()=>window.puffipopOnboarding?.(),120)}if(mode==="available"){dismissedVersion=pending?.version;banner()}}
  async function check(force=false){
   if(!web||checking||document.hidden)return;checking=true;
   try{
@@ -76,7 +72,7 @@
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(applying)location.reload()});
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{registration=reg;check()}).catch(()=>check());
  }else if(web)check();
- const previous=current();if(previous&&newer(RELEASE.version,previous)){deferredRelease=RELEASE}else if(!previous){markSeen()}
+ const previous=current();if(!previous||newer(RELEASE.version,previous)){deferredRelease=RELEASE;setTimeout(()=>{if(deferredRelease&&!activeGame()&&$("release-overlay").hidden){show(deferredRelease,"new");deferredRelease=null}},250)}else setTimeout(()=>window.puffipopOnboarding?.(),300);
  setInterval(()=>{if(deferredRelease&&!activeGame()&&$("release-overlay").hidden){show(deferredRelease,"new");deferredRelease=null}banner()},1500);
  if(web)setInterval(check,90000);
 })();

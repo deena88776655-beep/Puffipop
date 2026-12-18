@@ -1,6 +1,6 @@
 "use strict";
-const CACHE="puffipop-v1.3.0";
-const SHELL=["./","index.html","style.css","app.js","update.js","manifest.webmanifest","puffies.png","character-board.png","arcade-board.png","icon-192.png","icon-512.png"];
+const CACHE="puffipop-v1.5.0";
+const SHELL=["./","index.html","style.css","app.js","update.js","manifest.webmanifest","puffies.png","character-board.png","arcade-board.png","icon-192.png","icon-512.png","illustrated-icons.png","thumb-sudoku.jpg","thumb-merge.jpg","thumb-art.jpg","thumb-picnic.jpg"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(path=>new Request(path,{cache:"reload"})))));
 });
